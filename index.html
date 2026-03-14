@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space-intro by Supriya — Elite Interior Design Services</title>
+  <meta name="description" content="Space-intro by Supriya — Premium residential & commercial interior design. Modular kitchens, office fit-outs, 3D visualization, turnkey projects & more. Owned by Supriya." />
+  <meta name="author" content="Supriya" />
+  <meta property="og:title" content="Space-intro by Supriya — Elite Interior Design" />
+  <meta property="og:description" content="Defying gravity in design. Explore our full catalog of luxury interior design services." />
+  <meta property="og:type" content="website" />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== LOADER (8 seconds) ===== -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">Space-intro</div>
+      <div class="loader-tagline">by Supriya</div>
+      <div class="loader-bar"><div class="loader-bar-fill" id="loader-bar-fill"></div></div>
+      <div class="loader-text">Crafting your experience…</div>
+    </div>
+  </div>
+
+  <!-- ===== INTERACTIVE BACKGROUND ===== -->
+  <div class="bg-gradient"></div>
+  <div class="bg-layer"></div>
+  <canvas id="interactive-bg"></canvas>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" id="site-header">
+    <div class="logo">
+      <span class="logo-main">Space-intro</span>
+      <span class="logo-sub">by Supriya</span>
+    </div>
+    <nav class="header-nav" id="header-nav">
+      <a href="#hero" class="nav-link">Home</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#portfolio" class="nav-link">Portfolio</a>
+      <a href="#about" class="nav-link">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" id="cart-btn" aria-label="View Cart">
+        🛒 <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-badge anim-fade-up">✨ Premium Interior Design Studio</div>
+      <h1 class="hero-title anim-fade-up" data-delay="0.2">Defying Gravity<br/>in Design</h1>
+      <p class="hero-desc anim-fade-up" data-delay="0.4">We transform ordinary spaces into extraordinary experiences — residential, commercial, and everything in between.</p>
+      <div class="hero-actions anim-fade-up" data-delay="0.6">
+        <a href="#services" class="btn btn-gold">Explore Services</a>
+        <a href="#portfolio" class="btn btn-outline">View Portfolio</a>
+      </div>
+      <div class="hero-stats anim-fade-up" data-delay="0.8">
+        <div class="stat"><strong class="stat-num counter" data-target="250">0</strong><span>Projects Delivered</span></div>
+        <div class="stat"><strong class="stat-num counter" data-target="180">0</strong><span>Happy Clients</span></div>
+        <div class="stat"><strong class="stat-num counter" data-target="12">0</strong><span>Years Experience</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services-section" id="services">
+    <div class="section-header anim-fade-up">
+      <div class="section-badge">What We Do</div>
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-desc">Comprehensive interior solutions tailored to your vision</p>
+    </div>
+    <div class="services-grid" id="services-grid">
+      <!-- JS populates -->
+    </div>
+  </section>
+
+  <!-- ===== PORTFOLIO ===== -->
+  <section class="portfolio-section" id="portfolio">
+    <div class="section-header anim-fade-up">
+      <div class="section-badge">Our Work</div>
+      <h2 class="section-title">Portfolio</h2>
+      <p class="section-desc">A glimpse into spaces we've transformed</p>
+    </div>
+    <div class="portfolio-filters anim-fade-up" data-delay="0.2">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="residential">Residential</button>
+      <button class="filter-btn" data-filter="commercial">Commercial</button>
+      <button class="filter-btn" data-filter="kitchen">Kitchen</button>
+      <button class="filter-btn" data-filter="office">Office</button>
+    </div>
+    <div class="portfolio-grid" id="portfolio-grid">
+      <!-- JS populates -->
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about-section" id="about">
+    <div class="about-grid">
+      <div class="about-content anim-fade-right">
+        <div class="section-badge">Who We Are</div>
+        <h2 class="section-title">About Space-intro</h2>
+        <p class="about-text">Founded by <strong>Supriya</strong>, Space-intro is a boutique interior design studio that believes every space has a story waiting to be told. With over a decade of experience, we blend traditional craftsmanship with cutting-edge design to create environments that inspire and delight.</p>
+        <p class="about-text">From cozy apartments to sprawling commercial complexes, our team of design virtuosos meticulously curates every detail — materials, lighting, textures, and spatial flow — to deliver spaces that feel both timeless and alive.</p>
+        <div class="about-values">
+          <div class="value-item anim-fade-up" data-delay="0.2">
+            <div class="value-icon">🎯</div>
+            <h4>Precision</h4>
+            <p>Every millimetre matters in our designs</p>
+          </div>
+          <div class="value-item anim-fade-up" data-delay="0.35">
+            <div class="value-icon">💎</div>
+            <h4>Quality</h4>
+            <p>Premium materials, flawless execution</p>
+          </div>
+          <div class="value-item anim-fade-up" data-delay="0.5">
+            <div class="value-icon">🤝</div>
+            <h4>Collaboration</h4>
+            <p>Your vision, our expertise — together</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual anim-fade-left">
+        <div class="about-card">
+          <div class="about-card-inner">
+            <div class="founder-badge">Founder & Lead Designer</div>
+            <h3 class="founder-name">Supriya</h3>
+            <p class="founder-quote">"Design is not just what it looks like — it's how it makes you feel."</p>
+            <div class="founder-social">
+              <a href="https://wa.me/917219528771" target="_blank" class="social-link">💬 WhatsApp</a>
+              <a href="mailto:hello@spaceintro.in" class="social-link">📧 Email</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CALL TO ACTION ===== -->
+  <section class="cta-section anim-fade-up">
+    <div class="cta-inner">
+      <h2 class="cta-title">Ready to Transform Your Space?</h2>
+      <p class="cta-desc">Book a free design consultation and let's bring your vision to life.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/917219528771" target="_blank" class="btn btn-wa">💬 Chat on WhatsApp</a>
+        <a href="mailto:hello@spaceintro.in" class="btn btn-outline">📧 Send Email</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-main">Space-intro</span>
+        <span class="logo-sub">by Supriya</span>
+      </div>
+      <p class="footer-copy">© 2026 Space-intro — Owned &amp; Curated by Supriya</p>
+      <div class="footer-links">
+        <a href="https://wa.me/917219528771" target="_blank">WhatsApp</a>
+        <a href="mailto:hello@spaceintro.in">Email</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== PINNED WHATSAPP CTA ===== -->
+  <a href="https://wa.me/917219528771" target="_blank" class="cta-wa" id="cta-wa">💬 Chat on WhatsApp</a>
+
+  <!-- ===== CART DRAWER ===== -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3>Your Cart</h3>
+      <button class="cart-close" id="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="cart-empty" id="cart-empty">Your cart is empty</p>
+    </div>
+    <div class="cart-footer" id="cart-footer">
+      <div class="cart-total">Total: <strong id="cart-total-amount">₹0</strong></div>
+      <button class="cart-checkout" id="cart-checkout" disabled>Order via WhatsApp 💬</button>
+    </div>
+  </aside>
+
+  <!-- ===== LEAD CATCHER POPUP ===== -->
+  <div class="lead-overlay" id="lead-overlay"></div>
+  <div class="lead-popup" id="lead-popup">
+    <button class="lead-close" id="lead-close">✕</button>
+    <div class="lead-icon">✨</div>
+    <h3 class="lead-title">Get a Free Design Consultation</h3>
+    <p class="lead-desc">Drop your details and our design experts will reach out within 24 hours.</p>
+    <form class="lead-form" id="lead-form">
+      <input type="text" name="name" placeholder="Your Name" required class="lead-input" />
+      <input type="tel" name="phone" placeholder="Phone Number" required class="lead-input" />
+      <input type="email" name="email" placeholder="Email Address" class="lead-input" />
+      <select name="service" class="lead-input lead-select">
+        <option value="">Interested In…</option>
+        <option>Residential Design</option>
+        <option>Commercial Fit-outs</option>
+        <option>Modular Kitchen</option>
+        <option>Office Interior</option>
+        <option>Space Planning</option>
+        <option>Turnkey Project</option>
+        <option>Other</option>
+      </select>
+      <button type="submit" class="lead-submit">Get Free Quote →</button>
+    </form>
+    <p class="lead-privacy">We respect your privacy. No spam, ever.</p>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

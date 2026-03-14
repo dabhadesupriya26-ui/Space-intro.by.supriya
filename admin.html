@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Space-intro by Supriya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --charcoal:#111118; --charcoal-mid:#191924; --charcoal-card:rgba(25,25,36,0.92);
+      --gold:#c9a84c; --gold-soft:#d4b96a; --gold-glow:rgba(201,168,76,0.40);
+      --gold-muted:rgba(201,168,76,0.12); --off-white:#f0ece2;
+      --text-dim:rgba(240,236,226,0.55); --green:#25d366; --blue:#4a90d9; --purple:#9b59b6;
+      --font-body:'Montserrat',sans-serif; --font-display:'Playfair Display',serif;
+      --radius:14px; --radius-sm:8px; --radius-xl:20px;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{font-family:var(--font-body);background:var(--charcoal);color:var(--off-white);-webkit-font-smoothing:antialiased}
+    body{min-height:100vh;padding:24px}
+
+    .admin-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px}
+    .admin-title{font-family:var(--font-display);font-size:1.6rem;color:var(--gold)}
+    .admin-subtitle{font-size:0.75rem;color:var(--text-dim);font-weight:300}
+    .admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .admin-btn{padding:10px 22px;border-radius:50px;border:1px solid rgba(201,168,76,0.25);background:transparent;color:var(--gold);font-family:var(--font-body);font-size:0.72rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all 0.3s ease;text-decoration:none}
+    .admin-btn:hover{background:var(--gold);color:var(--charcoal);box-shadow:0 0 20px var(--gold-glow)}
+    .admin-btn--danger{border-color:rgba(231,76,60,0.3);color:#e74c3c}
+    .admin-btn--danger:hover{background:#e74c3c;color:#fff;box-shadow:0 0 20px rgba(231,76,60,0.3)}
+
+    /* Stats Grid */
+    .stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-bottom:36px}
+    .stat-card{background:var(--charcoal-card);border:1px solid rgba(201,168,76,0.1);border-radius:var(--radius-xl);padding:24px;text-align:center;transition:all 0.3s ease}
+    .stat-card:hover{border-color:var(--gold);box-shadow:0 0 25px rgba(201,168,76,0.1);transform:translateY(-3px)}
+    .stat-card-icon{font-size:2rem;margin-bottom:10px}
+    .stat-card-value{font-family:var(--font-display);font-size:2rem;color:var(--gold);margin-bottom:4px}
+    .stat-card-label{font-size:0.7rem;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase}
+
+    /* Sections */
+    .admin-section{margin-bottom:40px}
+    .admin-section-title{font-family:var(--font-display);font-size:1.2rem;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+    .badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 8px;border-radius:50px;background:var(--gold-muted);font-size:0.65rem;font-weight:700;color:var(--gold)}
+
+    /* Table */
+    .admin-table-wrap{overflow-x:auto;border:1px solid rgba(201,168,76,0.08);border-radius:var(--radius);background:var(--charcoal-card)}
+    table{width:100%;border-collapse:collapse;font-size:0.78rem}
+    th{padding:14px 16px;text-align:left;font-size:0.65rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid rgba(201,168,76,0.1);background:rgba(201,168,76,0.04)}
+    td{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,0.03);color:rgba(240,236,226,0.8)}
+    tr:hover td{background:rgba(201,168,76,0.03)}
+    .no-data{text-align:center;padding:30px;color:var(--text-dim);font-size:0.8rem}
+
+    /* Chart placeholder */
+    .chart-container{background:var(--charcoal-card);border:1px solid rgba(201,168,76,0.08);border-radius:var(--radius-xl);padding:24px;margin-bottom:20px}
+    .chart-bars{display:flex;align-items:flex-end;gap:6px;height:160px;padding-top:12px}
+    .chart-bar{flex:1;min-width:18px;border-radius:6px 6px 0 0;transition:all 0.5s ease;position:relative;cursor:pointer}
+    .chart-bar:hover{opacity:0.8}
+    .chart-bar-label{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:0.5rem;color:var(--text-dim);white-space:nowrap}
+    .chart-bar-value{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:0.55rem;font-weight:600;color:var(--gold)}
+    .chart-title{font-size:0.75rem;font-weight:600;color:var(--off-white);margin-bottom:14px;letter-spacing:0.5px}
+
+    /* Responsive */
+    @media(max-width:600px){
+      body{padding:14px}
+      .stats-grid{grid-template-columns:1fr 1fr}
+      .stat-card-value{font-size:1.5rem}
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--charcoal)}::-webkit-scrollbar-thumb{background:rgba(201,168,76,0.25);border-radius:4px}
+  </style>
+</head>
+<body>
+
+  <header class="admin-header">
+    <div>
+      <h1 class="admin-title">📊 Admin Dashboard</h1>
+      <p class="admin-subtitle">Space-intro by Supriya — Analytics & Lead Management</p>
+    </div>
+    <div class="admin-actions">
+      <a href="index.html" class="admin-btn">← Back to Site</a>
+      <button class="admin-btn" id="refresh-btn">Refresh Data</button>
+      <button class="admin-btn" id="export-btn">Export CSV</button>
+      <button class="admin-btn admin-btn--danger" id="clear-btn">Clear All Data</button>
+    </div>
+  </header>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid" id="stats-grid"></div>
+
+  <!-- Traffic Chart -->
+  <div class="admin-section">
+    <h2 class="admin-section-title">Traffic Overview (Last 7 Days)</h2>
+    <div class="chart-container">
+      <div class="chart-bars" id="traffic-chart"></div>
+    </div>
+  </div>
+
+  <!-- Leads Table -->
+  <div class="admin-section">
+    <h2 class="admin-section-title">Leads <span class="badge" id="leads-count">0</span></h2>
+    <div class="admin-table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Email</th><th>Service</th></tr></thead>
+        <tbody id="leads-table"><tr><td colspan="5" class="no-data">No leads yet</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Orders Table -->
+  <div class="admin-section">
+    <h2 class="admin-section-title">Orders <span class="badge" id="orders-count">0</span></h2>
+    <div class="admin-table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Items</th><th>Total</th></tr></thead>
+        <tbody id="orders-table"><tr><td colspan="3" class="no-data">No orders yet</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Events Table -->
+  <div class="admin-section">
+    <h2 class="admin-section-title">Recent Events <span class="badge" id="events-count">0</span></h2>
+    <div class="admin-table-wrap">
+      <table>
+        <thead><tr><th>Time</th><th>Event</th><th>Details</th></tr></thead>
+        <tbody id="events-table"><tr><td colspan="3" class="no-data">No events yet</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+(function() {
+  'use strict';
+
+  const ANALYTICS_KEY = 'spaceintro_analytics';
+
+  function getData() {
+    try { return JSON.parse(localStorage.getItem(ANALYTICS_KEY)) || { pageViews:[], leads:[], orders:[], events:[] }; }
+    catch { return { pageViews:[], leads:[], orders:[], events:[] }; }
+  }
+
+  function fmtDate(iso) {
+    const d = new Date(iso);
+    return d.toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }) + ' ' +
+           d.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+  }
+
+  function render() {
+    const data = getData();
+
+    // Stats cards
+    const totalViews = data.pageViews.length;
+    const totalLeads = data.leads.length;
+    const totalOrders = data.orders.length;
+    const totalRevenue = data.orders.reduce((s, o) => s + (o.total || 0), 0);
+    const totalEvents = data.events.length;
+
+    document.getElementById('stats-grid').innerHTML = `
+      <div class="stat-card"><div class="stat-card-icon">👁️</div><div class="stat-card-value">${totalViews}</div><div class="stat-card-label">Page Views</div></div>
+      <div class="stat-card"><div class="stat-card-icon">✨</div><div class="stat-card-value">${totalLeads}</div><div class="stat-card-label">Leads Captured</div></div>
+      <div class="stat-card"><div class="stat-card-icon">🛒</div><div class="stat-card-value">${totalOrders}</div><div class="stat-card-label">Orders Placed</div></div>
+      <div class="stat-card"><div class="stat-card-icon">💰</div><div class="stat-card-value">₹${totalRevenue.toLocaleString('en-IN')}</div><div class="stat-card-label">Revenue (Cart Total)</div></div>
+      <div class="stat-card"><div class="stat-card-icon">⚡</div><div class="stat-card-value">${totalEvents}</div><div class="stat-card-label">Events Tracked</div></div>
+    `;
+
+    // Traffic chart (last 7 days)
+    const chart = document.getElementById('traffic-chart');
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(); d.setDate(d.getDate() - i);
+      const key = d.toISOString().slice(0, 10);
+      const label = d.toLocaleDateString('en-IN', { weekday:'short' });
+      const count = data.pageViews.filter(v => v.timestamp && v.timestamp.startsWith(key)).length;
+      days.push({ key, label, count });
+    }
+    const maxViews = Math.max(...days.map(d => d.count), 1);
+    chart.innerHTML = days.map(d => {
+      const h = Math.max((d.count / maxViews) * 140, 4);
+      return `<div class="chart-bar" style="height:${h}px; background:linear-gradient(180deg, var(--gold), var(--gold-soft))">
+        <span class="chart-bar-value">${d.count}</span>
+        <span class="chart-bar-label">${d.label}</span>
+      </div>`;
+    }).join('');
+
+    // Leads table
+    document.getElementById('leads-count').textContent = totalLeads;
+    const leadsTable = document.getElementById('leads-table');
+    if (data.leads.length === 0) {
+      leadsTable.innerHTML = '<tr><td colspan="5" class="no-data">No leads yet</td></tr>';
+    } else {
+      leadsTable.innerHTML = data.leads.slice().reverse().map(l => `<tr>
+        <td>${fmtDate(l.timestamp)}</td><td>${l.name || '—'}</td><td>${l.phone || '—'}</td>
+        <td>${l.email || '—'}</td><td>${l.service || '—'}</td>
+      </tr>`).join('');
+    }
+
+    // Orders table
+    document.getElementById('orders-count').textContent = totalOrders;
+    const ordersTable = document.getElementById('orders-table');
+    if (data.orders.length === 0) {
+      ordersTable.innerHTML = '<tr><td colspan="3" class="no-data">No orders yet</td></tr>';
+    } else {
+      ordersTable.innerHTML = data.orders.slice().reverse().map(o => `<tr>
+        <td>${fmtDate(o.timestamp)}</td>
+        <td>${(o.items || []).map(i => i.name + (i.qty > 1 ? ' ×'+i.qty : '')).join(', ')}</td>
+        <td style="color:var(--gold);font-weight:700">₹${(o.total||0).toLocaleString('en-IN')}</td>
+      </tr>`).join('');
+    }
+
+    // Events table (last 50)
+    document.getElementById('events-count').textContent = totalEvents;
+    const eventsTable = document.getElementById('events-table');
+    if (data.events.length === 0) {
+      eventsTable.innerHTML = '<tr><td colspan="3" class="no-data">No events yet</td></tr>';
+    } else {
+      eventsTable.innerHTML = data.events.slice(-50).reverse().map(e => `<tr>
+        <td>${fmtDate(e.timestamp)}</td><td>${e.name}</td>
+        <td style="font-size:0.7rem;color:var(--text-dim)">${JSON.stringify(e.details||{})}</td>
+      </tr>`).join('');
+    }
+  }
+
+  render();
+
+  // Refresh
+  document.getElementById('refresh-btn').addEventListener('click', render);
+
+  // Clear data
+  document.getElementById('clear-btn').addEventListener('click', () => {
+    if (confirm('Are you sure you want to clear ALL analytics data? This cannot be undone.')) {
+      localStorage.removeItem(ANALYTICS_KEY);
+      render();
+    }
+  });
+
+  // Export CSV
+  document.getElementById('export-btn').addEventListener('click', () => {
+    const data = getData();
+    // Export leads as CSV
+    let csv = 'Type,Timestamp,Name,Phone,Email,Service,Items,Total\\n';
+    data.leads.forEach(l => {
+      csv += `Lead,"${l.timestamp}","${l.name||''}","${l.phone||''}","${l.email||''}","${l.service||''}",,\\n`;
+    });
+    data.orders.forEach(o => {
+      const items = (o.items||[]).map(i=>i.name).join('; ');
+      csv += `Order,"${o.timestamp}","","","","","${items}",${o.total||0}\\n`;
+    });
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `spaceintro_data_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+})();
+</script>
+</body>
+</html>
